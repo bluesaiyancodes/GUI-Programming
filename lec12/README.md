@@ -32,7 +32,7 @@ Sample paths are based on `__file__`, so running from another directory also wor
 | 3 | `3.file_select.py` | `getOpenFileName()`, filters, returned tuple | Select a file, then try Cancel. |
 | 4 | `4.multiple_file_select.py` | `getOpenFileNames()`, list of paths | Select both sample files with Ctrl/Cmd or Shift. |
 | 5 | `5.open_text_file.py` | Select a path, then read its contents | Open a sample file; try a non-text file. |
-| 6 | `6.save_text_file.py` | `getSaveFileName()`, `toPlainText()`, UTF-8 write | Save as `note.txt`, then open it with example 5. |
+| 6 | `6.save_text_file.py` | Save UTF-8 text or create a PNG with `QImage` / `QColor` | Save text as `note.txt`, or load the RGB sample, preview, and save `pixels.png`. |
 | 7 | `7.select_folder.py` | `getExistingDirectory()`, `Path.iterdir()` | Select `lec12/samples` and inspect the listing. |
 | 8 | `8.drag_drop_file.py` | `setAcceptDrops()`, drag/drop events, local URLs | Drag one or several files from Explorer/Finder. |
 | 9 | `9.drag_drop_text.py` | `setDragEnabled()`, `hasText()`, `text()` | Select words in the input, then drag the selection onto the box. |
@@ -52,7 +52,13 @@ Sample paths are based on `__file__`, so running from another directory also wor
   in a message box and keep the previous preview.
 - Example 6 is a focused Save As exercise: save before closing. The standard save
   dialog confirms replacement of an existing file. Include the desired extension
-  in the filename, such as `note.txt`.
+  in the filename, such as `note.txt` or `pixels.png`. Adding a PNG filter does not
+  turn text into an image. The PNG path uses `QImage.save()` to encode real image data.
+  Click **Load RGB sample** for a 3 x 3 image. Each `R,G,B` triple defines one pixel,
+  spaces separate pixels, and newlines separate image rows. Use integers from 0 to
+  255 without spaces inside a triple. Every row must contain the same number of
+  pixels. **Preview RGB pixels** enlarges the image on screen, while saving preserves
+  its actual pixel dimensions. You can open the saved PNG with example 10.
 - Drag-and-drop sequence: `setAcceptDrops(True)` → `dragEnterEvent()` accepts
   supported data → `dropEvent()` reads `event.mimeData()`.
 - File drops provide URLs. Use `isLocalFile()` and `toLocalFile()` to handle local

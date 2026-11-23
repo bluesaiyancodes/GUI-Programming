@@ -1,0 +1,5 @@
+Hello, GUI Programming!
+안녕하세요, GUI 프로그래밍!
+
+Open this file from File > Open, the toolbar, or the keyboard shortcut.
+이 문장은 줄 바꿈 기능을 확인하기 위해 길게 작성했습니다. View 메뉴나 도구 모음에서 Word wrap을 껐다가 켜고, 창의 너비를 바꾸어 비교해 보세요.

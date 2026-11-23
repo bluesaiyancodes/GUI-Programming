@@ -30,7 +30,7 @@ class startWindow(QWidget):
         # 필터 그룹은 ;; 로 구분 / 한 그룹의 확장자는 공백으로 구분
         file_name, selected_filter = QFileDialog.getOpenFileName(
             self, "Select one file", str(Path(__file__).resolve().parent / "samples"),
-            "Text files (*.txt *.md);;Images (*.png *.jpg *.jpeg);;All files (*)")
+            "Images (*.png)")
 
         # Cancel을 누르면 file_name은 빈 문자열 ''
         if not file_name:

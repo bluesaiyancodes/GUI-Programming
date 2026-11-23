@@ -15,7 +15,7 @@ class startWindow(QWidget):
         self.resize(640, 400)
         button = QPushButton("Open text file")
         button.clicked.connect(self.open_file)
-        self.label = QLabel("Choose a UTF-8 text file (up to 1 MB).")
+        self.label = QLabel("Choose a UTF-8 text file (up to 200 bytes).")
         self.label.setTextFormat(Qt.PlainText)
         self.label.setWordWrap(True)
         self.preview = QPlainTextEdit()
@@ -38,9 +38,9 @@ class startWindow(QWidget):
         try:
             # 큰 파일로 GUI가 멈추지 않도록 읽는 양을 제한
             with open(file_name, "rb") as file:
-                data = file.read(1_000_001) # 1_000_001은 1 MB + 1 byte
-            if len(data) > 1_000_000:
-                QMessageBox.warning(self, "File too large", "Choose a file up to 1 MB.")
+                data = file.read(201) # 201은 200 bytes + 1 byte
+            if len(data) > 200:
+                QMessageBox.warning(self, "File too large", "Choose a file up to 200 bytes.")
                 return
             # utf-8-sig는 일반 UTF-8과 Windows의 UTF-8 BOM을 모두 처리
             text = data.decode("utf-8-sig")
